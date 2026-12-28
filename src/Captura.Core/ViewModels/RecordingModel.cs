@@ -305,7 +305,7 @@ namespace Captura.ViewModels
 
             _recorder.ErrorOccurred += OnErrorOccured;
 
-            if (Settings.PreStartCountdown == 0)
+            if (Settings.PreStartCountdown <= 0)
             {
                 InternalStartRecording();
             }
