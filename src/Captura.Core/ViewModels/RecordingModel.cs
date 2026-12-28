@@ -254,7 +254,17 @@ namespace Captura.ViewModels
             if (RecordingParams.VideoSourceKind?.Source is NoVideoItem x)
                 extension = x.Extension;
 
-            CurrentFileName = Settings.GetFileName(extension, FileName);
+            try
+            {
+                CurrentFileName = Settings.GetFileName(extension, FileName);
+            }
+            // Output folder or Filename format may be invalid
+            catch (Exception e)
+            {
+                _messageProvider.ShowException(e, e.Message);
+
+                return false;
+            }
 
             if (Settings.Video.RecorderMode == RecorderMode.Steps)
             {
